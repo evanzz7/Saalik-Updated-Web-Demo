@@ -1,0 +1,646 @@
+:root {
+            --bg: #070b09;
+            --green-1: #0c3b24;
+            --green-2: #0f5a34;
+            --green-3: #0c7a40;
+        }
+
+        html,
+        body {
+            /* height: 100%; */
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            color: #e7f5ee;
+            font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            background: radial-gradient(60vmin 60vmin at 85% 8%, rgba(12, 122, 64, .50), transparent 60%), radial-gradient(60vmin 60vmin at 12% 14%, rgba(15, 90, 52, .45), transparent 55%), radial-gradient(70vmin 70vmin at 12% 58%, rgba(12, 90, 52, .30), transparent 60%), radial-gradient(70vmin 70vmin at 50% 85%, rgba(12, 90, 52, .35), transparent 60%), radial-gradient(100vmax 100vmax at 50% 50%, rgba(0, 0, 0, .9), rgba(0, 0, 0, 1) 60%), var(--bg);
+            background-color: var(--bg);
+            min-height: 100%;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.9), rgba(0, 60, 30, 0.8));
+            position: relative;
+            z-index: 100;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar .logo img {
+            height: 32px;
+            width: 32px;
+        }
+
+        .navbar .logo span {
+            font-family: 'Lora', serif;
+            font-size: 1.25rem;
+            color: #00ff90;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #ccc;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #00ff90;
+        }
+
+        .nav-links a.active::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #00ff90;
+            border-radius: 2px;
+        }
+
+        .buttoncontact {
+            background: #00bf63;
+            color: #fff;
+            font-family: 'League Spartan', 'Montserrat', Arial, sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            cursor: pointer;
+            padding: 10px 20px;
+        }
+
+        .buttoncontact:hover {
+            background: #006e39;
+        }
+
+        .menu-icon {
+            width: 26px;
+            height: 18px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .menu-icon span {
+            display: block;
+            height: 3px;
+            background: #ccc;
+            border-radius: 2px;
+        }
+
+        /* Mobile menu */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 60, 30, 0.9));
+            z-index: 200;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .mobile-nav a {
+            color: #fff;
+            font-size: 1.5rem;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .mobile-nav .close-mobile {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* Slideshow */
+        .slideshow-container {
+            position: relative;
+            max-width: 100%;
+            margin: 2rem auto;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 70vh;
+            object-fit: cover;
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 2rem;
+            transition: 0.3s;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background: rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+
+        .next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .prev {
+            left: 0;
+        }
+
+        .fade {
+            animation: fade 0.7s;
+        }
+
+        @keyframes fade {
+            from {opacity: .4}
+            to {opacity: 1}
+        }
+
+        .dots-container .dot {
+            cursor: pointer;
+            height: 12px;
+            width: 12px;
+            margin: 0 4px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+
+        .dots-container .dot.active,
+        .dots-container .dot:hover {
+            background-color: #4caf50;
+        }
+
+        /* Main content sections */
+        .content-section {
+            padding: 4rem 2rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .section-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-wrapper.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .section-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .section-image img {
+            max-width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
+        }
+
+        .section-content {
+            flex: 1;
+        }
+
+        .section-heading {
+            font-family: 'League Spartan', 'Montserrat', Arial, sans-serif;
+            font-weight: 700;
+            font-size: clamp(3rem, 8vw, 8rem);
+            margin-bottom: 1rem;
+            line-height: 0.9;
+        }
+
+        .section-heading .primary {
+            color: #fff;
+        }
+
+        .section-heading .accent {
+            color: #00bf63;
+        }
+
+        .section-desc {
+            color: #e7f5ee;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', Arial, sans-serif;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .saalik-highlight {
+            color: #00bf63;
+            font-weight: bold;
+        }
+
+        .section-btn {
+            display: inline-block;
+            padding: 18px 48px;
+            background: #00bf63;
+            color: #fff;
+            font-family: 'League Spartan', 'Montserrat', Arial, sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            cursor: pointer;
+        }
+
+        .section-btn:hover {
+            background: #006e39;
+            color: #e7f5ee;
+        }
+
+        /* Collaboration footer */
+        .collaboration-footer {
+            padding: 4rem 2rem;
+            text-align: center;
+            font-family: 'League Spartan', sans-serif;
+            margin-top: 6rem;
+        }
+
+        .collaboration-footer h1 {
+            font-size: clamp(2rem, 8vw, 8rem);
+            color: #fff;
+            margin-bottom: 2rem;
+        }
+
+        .collaboration-footer .collab-highlight {
+            color: #00bf63;
+        }
+
+        .collab-logos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .logo-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-block img {
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .logo-block p {
+            color: #00bf63;
+            font-size: 1.1rem;
+            text-align: center;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        /* SAALIK Group */
+        .saalik-group-container {
+            border: 1px solid #00bf63;
+            border-radius: 20px;
+            padding: 2rem;
+            background-color: #000;
+            font-family: 'League Spartan', sans-serif;
+            max-width: 1000px;
+            margin: 4rem auto;
+        }
+
+        .saalik-group-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .saalik-group-title {
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: bold;
+        }
+
+        .saalik-group-title .green {
+            color: #00bf63;
+        }
+
+        .saalik-group-title .white {
+            color: #ffffff;
+        }
+
+        .logo-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-item img {
+            height: 100px;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000000;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+            font-size: 16px;
+            border-bottom: 2px solid #00ff99;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .footer-logo img {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo p {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+        }
+
+        ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        ul li a:hover {
+            color: #00ff99;
+        }
+
+        .social-links a {
+            display: block;
+            margin-bottom: 10px;
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #00ff99;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .footer-bottom a {
+            color: #ccc;
+            margin: 0 8px;
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            color: #00ff99;
+        }
+
+        /* Popup styles */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .popup {
+            background: #000;
+            border: 1px solid #00ff88;
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+            text-align: left;
+        }
+
+        .popup-title {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #00ff88;
+        }
+
+        .popup-body {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #ccc;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            background: #00ff88;
+            border: none;
+            color: #ffffff;
+            padding: 10px 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .close-btn:hover {
+            background: #00cc66;
+        }
+
+        .contactsocial {
+            color: white;
+        }
+
+        .contactsocial a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contactsocial a:hover {
+            color: #00ff99;
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-icon {
+                display: flex;
+            }
+
+            .section-wrapper {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .section-wrapper.reverse {
+                flex-direction: column;
+            }
+
+            .section-heading {
+                font-size: clamp(2.5rem, 12vw, 6rem);
+            }
+
+            .section-desc {
+                font-size: 1rem;
+            }
+
+            .section-btn {
+                padding: 15px 35px;
+                font-size: 1rem;
+            }
+
+            .collab-logos {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .logo-block img {
+                height: 80px;
+            }
+
+            .saalik-group-row {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .collaboration-footer {
+                padding: 3rem 1rem;
+            }
+
+            footer {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 2rem 1rem;
+            }
+
+            .prev, .next {
+                padding: 10px;
+                font-size: 1.5rem;
+            }
+
+            .slide img {
+                max-height: 50vh;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+
+            .section-heading {
+                font-size: clamp(2rem, 15vw, 4rem);
+            }
+
+            .collab-logos {
+                grid-template-columns: 1fr;
+            }
+
+            .section-btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+
+            .popup {
+                padding: 20px;
+            }
+
+            .popup-title {
+                font-size: 20px;
+            }
+        }

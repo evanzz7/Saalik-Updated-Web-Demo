@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAALIK - Discover Nepal's Heritage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="saalikicon.png" type="image/x-icon"> 
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
+    </head>
+    <body>
+  <header class="navbar">
+        <div class="logo">
+            <img src="saalikicon.png" alt="Saalik Logo">
+            <span>SAALIK</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#" class="active">HOME</a>
+            <a href="#">STORIES</a>
+            <a href="#">GUIDE BOOKING</a>
+            <button class="buttoncontact" onclick="openPopup()">CONTACT</button>
+        </nav>
+
+        <div class="overlay" id="popupOverlay">
+            <div class="popup">
+                <div class="popup-title">Contact Information</div>
+                <div class="popup-body">
+                    <p>Email: saalik130@gmail.com</p>
+                    <p>Phone: +977-9840836892</p>
+                    <div class="contactsocial">
+                        <a href="https://www.facebook.com/share/1DFMvc9acF/"><p>Facebook /saalik</p></a>
+                        <a href="https://youtube.com/@saalik0"><p>YouTube /saalik0</p></a>
+                        <a href="https://www.instagram.com/saalik0?igsh=MTJvM3pmZHJpbGdjMA=="><p>Instagram /saalik0</p></a>
+                    </div>
+                </div>
+                <button class="close-btn" onclick="closePopup()">Close</button>
+            </div>
+        </div>
+
+        <div class="menu-icon" onclick="toggleMobileNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="close-mobile" onclick="toggleMobileNav()">&times;</div>
+        <a href="#" onclick="toggleMobileNav()">HOME</a>
+        <a href="#" onclick="toggleMobileNav()">STORIES</a>
+        <a href="#" onclick="toggleMobileNav()">GUIDE BOOKING</a>
+        <button class="buttoncontact" onclick="openPopup(); toggleMobileNav()">CONTACT</button>
+    </div>
+
+    <div class="slideshow-container">
+        <div class="slide fade">
+            <img src="bhairabbanner.png" style="width:100%" alt="Bhairab Banner">
+        </div>
+        <div class="slide fade">
+            <img src="swayambhubanner.png" style="width:100%" alt="Swayambhu Banner">
+        </div>
+        <div class="slide fade">
+            <img src="kalibanner.png" style="width:100%" alt="Kali Banner">
+        </div>
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+        <div class="dots-container" style="text-align:center; margin-top: 10px;">
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+    </div>
+
+    <!-- What is SAALIK Section -->
+    <div class="content-section">
+        <div class="section-wrapper">
+            <div class="section-image">
+                <img src="natrajan.png" alt="Natrajan" />
+            </div>
+            <div class="section-content">
+                <div class="section-heading">
+                    <span class="primary">WHAT IS </span>
+                    <span class="accent">SAALIK?</span>
+                </div>
+                <p class="section-desc">
+                    <span class="saalik-highlight">SAALIK</span> is a cultural tourism and heritage platform dedicated to <span class="saalik-highlight">preserving,</span> promoting, and showcasing <span class="saalik-highlight">Nepal's statues and sculptures/culture.</span> By blending technology with tradition, we provide travelers, researchers, and culture enthusiasts with an <span class="saalik-highlight">authentic digital experience.</span> Our mission is to centralize and <span class="saalik-highlight">digitalize information</span> on Nepal's cultural heritage, making it accessible worldwide. We envision becoming the leading platform for digital heritage tourism and <span class="saalik-highlight">cultural preservation</span> in Nepal, bridging the gap between history and innovation. With features such as <span class="saalik-highlight">AI based statue recognition,</span> a verified <span class="saalik-highlight">guide booking system,</span> personalized <span class="saalik-highlight">travel itineraries</span> and <span class="saalik-highlight">emergency help support,</span> SAALIK is committed to safeguarding Nepal's timeless legacy while empowering travelers and local communities alike.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Untold Stories Section -->
+    <div class="content-section">
+        <div class="section-wrapper reverse">
+            <div class="section-image">
+                <img src="untold.png" alt="Untold" />
+            </div>
+            <div class="section-content">
+                <div class="section-heading">
+                    <span class="accent">UNTOLD </span>
+                    <span class="primary">STORIES</span>
+                </div>
+                <p class="section-desc">
+                    Browse through <span class="saalik-highlight">SAALIK's</span> ever growing <span class="saalik-highlight">database of statues</span> and <span class="saalik-highlight">sculptures</span> from across Nepal, where each piece carries <span class="saalik-highlight">a story of kings, gods, artisans, and civilizations.</span> More than just stone and metal, these statues embody centuries of history, faith, and craftsmanship inviting you to <span class="saalik-highlight">explore the cultural heartbeat of Nepal.</span>
+                </p>
+                <a href="#" class="section-btn">LAUNCHING SOON</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guide Booking Section -->
+    <div class="content-section">
+        <div class="section-wrapper">
+            <div class="section-image">
+                <img src="guide.png" alt="guide" />
+            </div>
+            <div class="section-content">
+                <div class="section-heading">
+                    <span class="accent">GUIDE </span>
+                    <span class="primary">BOOKING</span>
+                </div>
+                <p class="section-desc">
+                    Discover Nepal with confidence by <span class="saalik-highlight">booking verified local guides</span> through SAALIK. Our <span class="saalik-highlight">trusted guides</span> bring culture, history, and spirituality to life while ensuring your journey is both <span class="saalik-highlight">safe and insightful.</span> With expertise ranging from heritage walks to temple tours, they help you <span class="saalik-highlight">experience Nepal beyond the surface.</span>
+                </p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSegMKcl6OcYZ4KhhnvSVkSogWO30qeykP8VYPWP-_JUaTCHQQ/viewform?usp=dialog" class="section-btn">JOIN WAITLIST</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="collaboration-footer">
+        <h1>
+            IN <span class="collab-highlight">COLLABORATION</span> WITH
+        </h1>
+        <div class="collab-logos">
+            <div class="logo-block">
+                <img src="government.png" alt="Department of Archaeology">
+                <p>Department of Archaeology</p>
+            </div>
+            <div class="logo-block">
+                <img src="government1.png" alt="National Archives">
+                <p>National Archives</p>
+            </div>
+            <div class="logo-block">
+                <img src="kageshwori.png" alt="Kageshowori Manohara Municipality">
+                <p>Kageshowori Manohara<br>Municipality</p>
+            </div>
+            <div class="logo-block">
+                <img src="tokha.png" alt="Tokha Municipality">
+                <p>Tokha Municipality</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="saalik-group-container">
+        <div class="saalik-group-row">
+            <div class="saalik-group-title">
+                <span class="green">SAALIK</span> <span class="white">GROUP:</span>
+            </div>
+            <div class="logo-item">
+                <img src="saaliklogo.png" alt="Saalik Logo">
+            </div>
+            <div class="logo-item">
+                <img src="designslogo.png" alt="Saalik Designs Logo">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-section footer-logo">
+            <img src="saaliklogo.png" alt="Saalik Logo">
+            <p>Delivering innovative technology solutions with excellence and integrity.</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Stories</a></li>
+                <li><a href="#">Guide Booking</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Team</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Connect With Us</h4>
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/1DFMvc9acF/">Facebook /saalik</a>
+                <a href="https://youtube.com/@saalik0">YouTube /saalik0</a>
+                <a href="https://www.instagram.com/saalik0?igsh=MTJvM3pmZHJpbGdjMA==">Instagram /saalik0</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="footer-bottom">
+        © 2025 SAALIK TECH PVT. LTD. All rights reserved. 
+        <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+    </div>
+
+    <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("slide");
+            let dots = document.getElementsByClassName("dot");
+            if (n > slides.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = slides.length}
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            slides[slideIndex-1].style.display = "block";
+            dots[slideIndex-1].className += " active";
+        }
+
+        // Auto slideshow every 3 seconds
+        setInterval(function() {
+            plusSlides(1);
+        }, 3000);
+
+        function openPopup() {
+            document.getElementById("popupOverlay").style.display = "flex";
+        }
+
+        function closePopup() {
+            document.getElementById("popupOverlay").style.display = "none";
+        }
+
+        function toggleMobileNav() {
+            const mobileNav = document.getElementById('mobileNav');
+            if (mobileNav.style.display === 'flex') {
+                mobileNav.style.display = 'none';
+            } else {
+                mobileNav.style.display = 'flex';
+            }
+        }
+
+        //
+
+       
+    </script>
+        </body>
+
+</html>
